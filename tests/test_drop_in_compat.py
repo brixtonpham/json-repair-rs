@@ -227,6 +227,14 @@ def test_issue_245_linear_time_truncated_llm_tool_call() -> None:
         + ", ".join(f'["r{i}", "ok"]' for i in range(2, 4_000))
         + "]}",
     ],
+    ids=[
+        "comma_fragments",
+        "comma_tail",
+        "brace_tail",
+        "escaped_newlines",
+        "embedded_quotes",
+        "table_rows",
+    ],
 )
 def test_adversarial_inputs_stay_linear(payload: str) -> None:
     t0 = time.perf_counter()
