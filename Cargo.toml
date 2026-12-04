@@ -1,0 +1,29 @@
+[package]
+name = "json-repair-rs"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description = "Blazing-fast, zero-dependency Rust drop-in replacement for json-repair"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/brixtonpham/json-repair-rs"
+keywords = ["json", "repair", "llm", "parser", "pyo3"]
+categories = ["parsing", "encoding"]
+
+[lib]
+name = "json_repair_rs"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+pyo3 = { version = "0.30", optional = true, features = ["abi3-py39"] }
+
+[features]
+default = []
+python = ["dep:pyo3"]
+extension-module = ["python", "pyo3/extension-module"]
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+opt-level = 3
+strip = "symbols"

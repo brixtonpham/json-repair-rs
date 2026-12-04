@@ -1,0 +1,39 @@
+[tools]
+rust = "latest"
+
+[tasks.fmt]
+description = "Check Rust formatting"
+run = "cargo fmt --check"
+
+[tasks.lint]
+description = "Run clippy with warnings denied"
+run = [
+  "cargo clippy --all-targets -- -D warnings",
+  "cargo clippy --lib --features extension-module -- -D warnings",
+]
+
+[tasks.test-rust]
+description = "Run Rust unit tests"
+run = "cargo test"
+
+[tasks.build]
+description = "Build release Python extension into local venv"
+run = ".venv/bin/maturin develop --release"
+
+[tasks.test]
+description = "Run Rust tests and Python compatibility test suite"
+depends = ["test-rust", "build"]
+run = ".venv/bin/pytest"
+
+[tasks.bench]
+description = "Run upstream json_repair vs json_repair_rs benchmarks"
+depends = ["build"]
+run = ".venv/bin/python benchmarks/bench.py"
+
+[tasks.check]
+description = "Run formatting, lint, tests, and attribution guard"
+depends = ["fmt", "lint", "test", "guard"]
+
+[tasks.guard]
+description = "Run attribution guard over tracked files"
+run = "scripts/attribution-guard.sh files"
