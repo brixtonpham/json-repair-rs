@@ -6,11 +6,11 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from typing import Any, Literal, TextIO, overload
+from typing import Any, Dict, List, Literal, TextIO, Union, overload
 
 from ._core import _repair_to_object, _repair_to_string, _repair_with_log
 
-JSONReturnType = dict[str, Any] | list[Any] | str | float | int | bool | None
+JSONReturnType = Union[Dict[str, Any], List[Any], str, float, int, bool, None]
 
 __all__ = ["JSONReturnType", "cli", "from_file", "load", "loads", "repair_json"]
 
