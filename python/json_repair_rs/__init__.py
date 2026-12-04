@@ -1,4 +1,4 @@
-"""Blazing-fast, zero-dependency Rust drop-in replacement for json-repair."""
+"""Fast, zero-dependency Rust drop-in replacement for json-repair."""
 
 from __future__ import annotations
 

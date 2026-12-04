@@ -13,19 +13,20 @@ jobs:
   linux:
     runs-on: ${{ matrix.runner }}
     strategy:
+      fail-fast: false
       matrix:
         include:
           - target: x86_64
-            runner: ubuntu-22.04
+            runner: ubuntu-24.04
             manylinux: auto
           - target: aarch64
-            runner: ubuntu-22.04-arm
+            runner: ubuntu-24.04-arm
             manylinux: auto
           - target: x86_64
-            runner: ubuntu-22.04
+            runner: ubuntu-24.04
             manylinux: musllinux_1_2
           - target: aarch64
-            runner: ubuntu-22.04-arm
+            runner: ubuntu-24.04-arm
             manylinux: musllinux_1_2
     steps:
       - uses: actions/checkout@v4
@@ -38,6 +39,22 @@ jobs:
           args: --release --out dist --find-interpreter
           sccache: "true"
           manylinux: ${{ matrix.manylinux }}
+      - name: Test manylinux wheel
+        if: matrix.manylinux == 'auto'
+        run: |
+          python -m pip install --upgrade pip pytest
+          python -m pip install --no-index --find-links dist json-repair-rs
+          python -m pytest
+          python -c "import json_repair_rs as jr; assert jr.loads(\"{a: 'b',}\") == {'a': 'b'}"
+      - name: Test musllinux wheel
+        if: matrix.manylinux == 'musllinux_1_2'
+        run: |
+          docker run --rm -v "${{ github.workspace }}:/work" -w /work python:3.12-alpine sh -c '
+            python -m pip install --no-cache-dir pytest &&
+            python -m pip install --no-index --find-links dist json-repair-rs &&
+            python -m pytest &&
+            python -c "import json_repair_rs as jr; assert jr.loads(\"{a: '\''b'\'',}\") == {\"a\": \"b\"}"
+          '
       - uses: actions/upload-artifact@v4
         with:
           name: wheels-linux-${{ matrix.manylinux }}-${{ matrix.target }}
@@ -46,6 +63,7 @@ jobs:
   macos:
     runs-on: ${{ matrix.runner }}
     strategy:
+      fail-fast: false
       matrix:
         include:
           - runner: macos-15
@@ -62,6 +80,12 @@ jobs:
           target: ${{ matrix.target }}
           args: --release --out dist --find-interpreter
           sccache: "true"
+      - name: Test macOS wheel
+        run: |
+          python -m pip install --upgrade pip pytest
+          python -m pip install --no-index --find-links dist json-repair-rs
+          python -m pytest
+          python -c "import json_repair_rs as jr; assert jr.loads(\"{a: 'b',}\") == {'a': 'b'}"
       - uses: actions/upload-artifact@v4
         with:
           name: wheels-macos-${{ matrix.target }}
@@ -70,6 +94,7 @@ jobs:
   windows:
     runs-on: windows-latest
     strategy:
+      fail-fast: false
       matrix:
         target: [x64]
     steps:
@@ -82,19 +107,36 @@ jobs:
           target: ${{ matrix.target }}
           args: --release --out dist --find-interpreter
           sccache: "true"
+      - name: Test Windows wheel
+        shell: bash
+        run: |
+          python -m pip install --upgrade pip pytest
+          python -m pip install --no-index --find-links dist json-repair-rs
+          python -m pytest
+          python -c "import json_repair_rs as jr; assert jr.loads(\"{a: 'b',}\") == {'a': 'b'}"
       - uses: actions/upload-artifact@v4
         with:
           name: wheels-windows-${{ matrix.target }}
           path: dist
 
   sdist:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: dtolnay/rust-toolchain@stable
       - uses: PyO3/maturin-action@v1
         with:
           command: sdist
           args: --out dist
+      - name: Verify sdist metadata and source install
+        run: |
+          python -m pip install --upgrade pip twine pytest maturin
+          twine check dist/*
+          python -m pip install --no-build-isolation dist/*.tar.gz
+          python -m pytest
       - uses: actions/upload-artifact@v4
         with:
           name: wheels-sdist
@@ -102,7 +144,7 @@ jobs:
 
   release:
     name: Publish to PyPI
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     if: startsWith(github.ref, 'refs/tags/v')
     needs: [linux, macos, windows, sdist]
     environment: pypi

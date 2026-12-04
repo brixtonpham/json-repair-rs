@@ -1,11 +1,11 @@
 # json-repair-rs
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Python 3.9–3.14 (abi3)](https://img.shields.io/badge/python-3.9%E2%80%933.14%20(abi3)-blue.svg)](pyproject.toml)
-[![Rust: zero unsafe](https://img.shields.io/badge/rust-forbid(unsafe__code)-orange.svg)](src/lib.rs)
-[![Upstream Compatibility](https://img.shields.io/badge/upstream%20core%20tests-396%2F396%20(100%25)-brightgreen.svg)](#upstream-compatibility)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/brixtonpham/json-repair-rs/blob/main/LICENSE)
+[![Python 3.9–3.14 (abi3)](https://img.shields.io/badge/python-3.9%E2%80%933.14%20(abi3)-blue.svg)](https://github.com/brixtonpham/json-repair-rs/blob/main/pyproject.toml)
+[![Rust: zero unsafe](https://img.shields.io/badge/rust-forbid(unsafe__code)-orange.svg)](https://github.com/brixtonpham/json-repair-rs/blob/main/src/lib.rs)
+[![Upstream Compatibility](https://img.shields.io/badge/upstream%20core%20tests-396%2F396%20(100%25)-brightgreen.svg)](https://github.com/brixtonpham/json-repair-rs#upstream-compatibility)
 
-**A blazing-fast, zero-dependency Rust drop-in replacement for [`json-repair`](https://github.com/mangiucugna/json_repair).**
+**A fast, zero-dependency Rust drop-in replacement for [`json-repair`](https://github.com/mangiucugna/json_repair).**
 
 Built with pure Rust (`#![forbid(unsafe_code)]`, zero non-PyO3 Cargo dependencies) and `abi3-py39` PyO3 wheels. Up to **44x faster** on real-world broken LLM JSON outputs with **6x smaller Python heap** in string mode, strict **O(n)** linear time, and **100% pass rate** on upstream's core & performance test suites.
 
@@ -157,4 +157,4 @@ python benchmarks/bench.py
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](https://github.com/brixtonpham/json-repair-rs/blob/main/LICENSE).
