@@ -36,8 +36,9 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - run: python -m pip install --upgrade pip maturin pytest
-      - run: maturin develop --release
-      - run: pytest
+      - run: maturin build --release --out dist
+      - run: python -m pip install --no-index --find-links dist json-repair-rs
+      - run: python -m pytest
 
   guard:
     runs-on: ubuntu-latest
