@@ -1,5 +1,8 @@
 # json-repair-rs
 
+[![PyPI version](https://img.shields.io/pypi/v/json-repair-rs.svg)](https://pypi.org/project/json-repair-rs/)
+[![PyPI downloads/month](https://img.shields.io/pypi/dm/json-repair-rs.svg)](https://pypistats.org/packages/json-repair-rs)
+[![Total downloads](https://static.pepy.tech/badge/json-repair-rs)](https://pepy.tech/projects/json-repair-rs)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/brixtonpham/json-repair-rs/blob/main/LICENSE)
 [![Python 3.9–3.14 (abi3)](https://img.shields.io/badge/python-3.9%E2%80%933.14%20(abi3)-blue.svg)](https://github.com/brixtonpham/json-repair-rs/blob/main/pyproject.toml)
 [![Rust: zero unsafe](https://img.shields.io/badge/rust-forbid(unsafe__code)-orange.svg)](https://github.com/brixtonpham/json-repair-rs/blob/main/src/lib.rs)
